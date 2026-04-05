@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflection — 世界</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f7f4f0;
+      --ink:      #2a2320;
+      --ink-dim:  #8a7f78;
+      --ink-faint:#c4bdb8;
+      --rose:     #9a5a60;
+      --rule:     #ddd8d2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'EB Garamond', serif;
+      min-height: 100vh;
+    }
+
+    /* ── BACK BUTTON ── */
+    .back-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      z-index: 100;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'EB Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .back-btn:hover { color: var(--rose); }
+
+    .back-btn svg {
+      width: 14px; height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── PAGE ── */
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 120px 40px 160px;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      margin-bottom: 72px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.2s forwards;
+    }
+
+    .header-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 24px;
+    }
+
+    .header-title {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .header-sub {
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    /* ── HOOK ── */
+    .hook {
+      font-size: clamp(18px, 3vw, 24px);
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--ink-dim);
+      padding: 32px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 56px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    /* ── BODY TEXT ── */
+    .body-text {
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+
+    p {
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    /* ── SECTION BREAKS ── */
+    .section-break {
+      margin: 56px 0 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-number {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--rose);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(17px, 2.5vw, 22px);
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* ── PULL QUOTES ── */
+    .pull {
+      margin: 40px 0;
+      padding: 24px 32px;
+      border-left: 2px solid var(--rose);
+      font-style: italic;
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.7;
+      color: var(--ink-dim);
+    }
+
+    /* ── CONCLUSION ── */
+    .conclusion {
+      margin-top: 72px;
+      padding-top: 48px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .conclusion p {
+      color: var(--ink-dim);
+    }
+
+    .conclusion .final {
+      font-size: clamp(17px, 2.5vw, 21px);
+      font-style: italic;
+      color: var(--ink);
+      margin-top: 32px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 80px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    footer a {
+      color: var(--ink-faint);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer a:hover { color: var(--rose); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* scroll reveal for sections */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 100px 24px 120px; }
+      .back-bar { padding: 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- back button -->
+  <nav class="back-bar">
+    <a href="index.html" class="back-btn">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to 世界
+    </a>
+  </nav>
+
+  <div class="page">
+
+    <!-- header -->
+    <div class="header">
+      <div class="header-label">Personal Reflection</div>
+      <h1 class="header-title">On Bringing a Life<br>Into This World</h1>
+      <div class="header-sub">A thought process behind 世界</div>
+    </div>
+
+    <!-- hook -->
+    <div class="hook">
+      At some point, "So… when are you having kids?" stops sounding like a question and starts sounding like a deadline.
+    </div>
+
+    <!-- body -->
+    <div class="body-text">
+
+      <p>In your early twenties, you'd think the biggest concerns would be career choices, identity, maybe figuring out how taxes work. Instead, for many people — especially women — the conversation drifts, almost predictably, toward relationships, marriage, and eventually children. It's rarely framed as <em>if</em>, but <em>when</em>. And lately, that question feels louder, more persistent, almost urgent.</p>
+
+      <p>But this isn't new. The pressure often starts early, long before adulthood technically begins. Many people can recall being teenagers — still navigating school, friendships, and their own sense of self — already being pulled into debates about parenthood. Not gentle conversations, but emotionally charged ones, where personal reasoning clashes with generational expectations. Where expressing hesitation about having children is treated less like a valid perspective and more like a problem to be corrected.</p>
+
+      <p>At the core of these disagreements lies a fundamental divide: what it means to choose whether or not to have children.</p>
+
+      <!-- 1 -->
+      <div class="section-break reveal">
+        <span class="section-number">01</span>
+        <span class="section-title">The Weight of Uncertainty</span>
+        <span class="section-rule"></span>
+      </div>
+
+      <p class="reveal">Choosing to have a child today is not just a personal decision. It is a decision made in the context of an unpredictable world. Concerns about the future are not abstract — they are immediate and tangible: the influence of social media on mental health, increasing academic pressure, climate change, economic instability, the risk of bullying or systemic disadvantage.</p>
+
+      <p class="reveal">For someone who has experienced hardship, the fear is not hypothetical. It is deeply personal. The idea of bringing a child into a world where they might suffer in similar or worse ways is not pessimism. It is caution grounded in lived experience.</p>
+
+      <div class="pull reveal">
+        "You can't predict that. You'll just deal with it." — But this response overlooks the ethical dimension of the decision. The question is not whether challenges can be managed. It is whether one is willing to take responsibility for exposing another life to those risks in the first place.
+      </div>
+
+      <!-- 2 -->
+      <div class="section-break reveal">
+        <span class="section-number">02</span>
+        <span class="section-title">Financial Realities vs. Idealism</span>
+        <span class="section-rule"></span>
+      </div>
+
+      <p class="reveal">Raising a child has always been costly, but in today's context, the financial burden is significantly higher. In places like Singapore, estimates suggest that raising a child from birth to university can cost hundreds of thousands of dollars. Housing prices, education expenses, healthcare, and daily living costs continue to rise, while wages don't always keep pace — especially for younger adults just starting out.</p>
+
+      <p class="reveal">Despite this, financial hesitation is often dismissed as selfish. "People have been doing it for centuries." "You'll figure it out." "Money shouldn't matter when it comes to family." But this framing ignores a key reality: choosing not to have a child due to financial constraints is not selfish. It is responsible. It reflects an awareness that raising a child requires stability, not just intention.</p>
+
+      <!-- 3 -->
+      <div class="section-break reveal">
+        <span class="section-number">03</span>
+        <span class="section-title">The Myth of Fulfilment</span>
+        <span class="section-rule"></span>
+      </div>
+
+      <p class="reveal">Another recurring argument is that having children is essential for a meaningful life. "You'll never feel true fulfilment otherwise." "Who will take care of you when you're older?" "You'll regret it later." These statements are often presented as universal truths, but they are built on assumptions.</p>
+
+      <p class="reveal">Fulfilment is subjective. For some, it may come from parenthood. For others, it comes from career, relationships, creativity, or personal freedom. Treating one path as inherently superior dismisses the full range of human experience. And the idea of having children as a form of future security raises its own ethical concerns — if the primary justification is companionship in old age, the decision begins to look less like nurturing a life and more like planning for personal benefit.</p>
+
+      <!-- 4 -->
+      <div class="section-break reveal">
+        <span class="section-number">04</span>
+        <span class="section-title">Responsibility vs. Romanticisation</span>
+        <span class="section-rule"></span>
+      </div>
+
+      <p class="reveal">Parenthood is frequently portrayed in simplified, even romanticised terms — milestones, joy, legacy. But beneath that is an immense, lifelong responsibility. It is not temporary. It is not reversible. And it is not guaranteed to unfold positively.</p>
+
+      <p class="reveal">Acknowledging this does not make someone cynical. It means they are taking the decision seriously. The hesitation many young adults feel today is not a sign of immaturity — it is arguably the opposite: a heightened awareness of what parenthood truly entails.</p>
+
+      <!-- 5 -->
+      <div class="section-break reveal">
+        <span class="section-number">05</span>
+        <span class="section-title">A Generational Shift</span>
+        <span class="section-rule"></span>
+      </div>
+
+      <p class="reveal">Globally, birth rates are declining. In Singapore, the total fertility rate has fallen to around 1.0 or lower in recent years, well below the replacement level of 2.1. This trend is often framed as a societal problem, prompting policies and incentives to encourage childbirth. But statistics alone don't explain the underlying shift.</p>
+
+      <p class="reveal">Younger generations are not simply rejecting parenthood. They are questioning it. They are weighing personal readiness, financial stability, mental health, and global conditions more critically than before. What was once seen as an inevitable life stage is now a conscious, and often difficult, decision.</p>
+
+      <!-- conclusion -->
+      <div class="conclusion reveal">
+        <p>The question of whether to have children today is no longer straightforward. It sits at the intersection of personal values, economic realities, and global uncertainty. What makes the conversation frustrating is not the question itself, but the expectation that there is only one acceptable answer.</p>
+
+        <p>Choosing to have children is valid. Choosing not to is equally valid. What matters is that the decision is made with intention, awareness, and honesty — not pressure.</p>
+
+        <p class="final">Because bringing a life into the world should never be treated as an obligation. It should be a choice — and a carefully considered one.</p>
+      </div>
+
+    </div>
+
+    <footer>
+      <span>世界 · 2025</span>
+      <a href="index.html">← Back to the piece</a>
+    </footer>
+
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
